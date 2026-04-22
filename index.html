@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 IELTS Listening | UTAS-Ibra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f0f4f8; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; transition: all 0.3s ease; }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 10px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 40px;
+            text-align: center;
+            flex-direction: column;
+            background: white;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .header-table td { border: 1px solid #cbd5e1; padding: 12px; font-weight: bold; font-size: 16px; }
+
+        .correct-input { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; font-weight: bold; border-width: 2px !important; }
+        .wrong-input { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; font-weight: bold; border-width: 2px !important; }
+        
+        input[type="text"] {
+            border-bottom: 2px solid #cbd5e1;
+            outline: none;
+            padding: 2px 8px;
+            font-weight: bold;
+            color: #1e293b;
+            transition: all 0.3s;
+            background: transparent;
+        }
+        input[type="text"]:focus { border-color: #059669; }
+        input[type="text"]:disabled { cursor: not-allowed; opacity: 1; }
+
+        .audio-player-container {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 50px;
+            border: 2px solid #059669;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .tf-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf2f7; padding: 12px 0; }
+        .tf-row:last-child { border-bottom: none; }
+
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- UTAS HEADER -->
+        <div class="card p-6 border-t-8 border-emerald-600">
+            <h1 class="text-center text-2xl font-extrabold uppercase mb-2 text-emerald-900">PREPARATORY STUDIES CENTER</h1>
+            <h2 class="text-center text-xl font-bold mb-4 text-emerald-700">General Foundation Program – GE 3</h2>
+            
+            <table class="header-table rounded-lg overflow-hidden">
+                <tr class="bg-emerald-50">
+                    <td width="30%">Learning Objectives:</td>
+                    <td width="20%">GE 3: GLO8</td>
+                    <td>Listening for Specific Information</td>
+                </tr>
+            </table>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold">Name:</span>
+                    <input type="text" class="flex-grow bg-transparent" id="std-name" autocomplete="off">
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold">ID:</span>
+                    <input type="text" class="flex-grow bg-transparent" id="std-id" autocomplete="off">
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold">Group:</span>
+                    <input type="text" class="w-24 bg-transparent" id="std-group" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT AREA -->
+        <div id="result-area" class="hidden text-center bg-white p-10 rounded-2xl shadow-2xl border-4 border-red-500 animate-bounce">
+            <div class="score-circle">
+                <span class="text-sm uppercase text-gray-500">Marks</span>
+                <span id="final-score">0 / 25</span>
+            </div>
+            <p class="text-2xl font-black text-gray-800 uppercase">Screenshot this for Professor Shahzad</p>
+        </div>
+
+        <!-- SECTION 1 -->
+        <section class="card p-8 border-l-8 border-emerald-500">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <div>
+                    <span class="section-tag bg-emerald-100 text-emerald-700 font-bold">Section 1</span>
+                    <h3 class="text-2xl font-extrabold text-gray-800 uppercase">Recycling Footwear</h3>
+                    <p class="text-sm text-gray-500 font-bold italic">Dialogue: Bella and Don</p>
+                </div>
+                <div class="audio-player-container no-print">
+                    <audio controls><source src="track1.wav" type="audio/wav"></audio>
+                </div>
+            </div>
+
+            <!-- Q1-3 MCQ -->
+            <div class="space-y-6 mb-10">
+                <p class="font-bold text-lg border-b pb-2">Questions 1 to 3: Choose the correct letter, A, B or C.</p>
+                
+                <div class="q-mc-box p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <p class="font-bold mb-2">1. Before reading the article, what did Don think about the topic of recycling footwear?</p>
+                    <div class="flex flex-col gap-1">
+                        <label class="cursor-pointer"><input type="radio" name="q1" value="A"> A. It was too complicated to understand.</label>
+                        <label class="cursor-pointer"><input type="radio" name="q1" value="B"> B. There was not enough to say about it.</label>
+                        <label class="cursor-pointer"><input type="radio" name="q1" value="C"> C. It was extremely popular.</label>
+                    </div>
+                </div>
+
+                <div class="q-mc-box p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <p class="font-bold mb-2">2. What does Don think about wearing trainers as part of a school uniform?</p>
+                    <div class="flex flex-col gap-1">
+                        <label class="cursor-pointer"><input type="radio" name="q2" value="A"> A. They look very smart.</label>
+                        <label class="cursor-pointer"><input type="radio" name="q2" value="B"> B. They are too casual.</label>
+                        <label class="cursor-pointer"><input type="radio" name="q2" value="C"> C. They are too expensive.</label>
+                    </div>
+                </div>
+
+                <div class="q-mc-box p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <p class="font-bold mb-2">3. Why did Bella recycle some of her perfectly good shoes?</p>
+                    <div class="flex flex-col gap-1">
+                        <label class="cursor-pointer"><input type="radio" name="q3" value="A"> A. They were out of fashion.</label>
+                        <label class="cursor-pointer"><input type="radio" name="q3" value="B"> B. They did not fit anymore.</label>
+                        <label class="cursor-pointer"><input type="radio" name="q3" value="C"> C. They didn't look great on her anymore.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4-6 Completion -->
+            <div class="space-y-6 mb-10">
+                <p class="font-bold text-lg border-b pb-2">Questions 4 to 6: Write NO MORE THAN ONE WORD AND/OR A NUMBER.</p>
+                <div class="p-6 bg-emerald-50 rounded-lg space-y-4 font-bold">
+                    <p>4. What specific dirty job does Don do wearing his old pairs of shoes? <input type="text" id="q4" class="w-48 text-center" autocomplete="off"></p>
+                    <p>5. To what percentage has the amount of recycled footwear fallen recently? <input type="text" id="q5" class="w-32 text-center" autocomplete="off"></p>
+                    <p>6. Where do 90% of shoes taken to recycling centers end up? <input type="text" id="q6" class="w-48 text-center" autocomplete="off"></p>
+                </div>
+            </div>
+
+            <!-- Q7-9 T/F -->
+            <div class="space-y-4">
+                <p class="font-bold text-lg border-b pb-2">Questions 7 to 9: Write TRUE (T) or FALSE (F).</p>
+                <div class="tf-row px-4">
+                    <span class="font-bold">7. Bella was surprised to learn that recent sales of footwear have increased enormously.</span>
+                    <div class="flex gap-4 font-black">
+                        <label class="cursor-pointer"><input type="radio" name="q7" value="F"> F</label>
+                        <label class="cursor-pointer"><input type="radio" name="q7" value="T"> T</label>
+                    </div>
+                </div>
+                <div class="tf-row px-4">
+                    <span class="font-bold">8. Not all footwear taken to recycling bins goes through the recycling process.</span>
+                    <div class="flex gap-4 font-black">
+                        <label class="cursor-pointer"><input type="radio" name="q8" value="F"> F</label>
+                        <label class="cursor-pointer"><input type="radio" name="q8" value="T"> T</label>
+                    </div>
+                </div>
+                <div class="tf-row px-4">
+                    <span class="font-bold">9. The project to make new shoes out of old parts was a great success.</span>
+                    <div class="flex gap-4 font-black">
+                        <label class="cursor-pointer"><input type="radio" name="q9" value="F"> F</label>
+                        <label class="cursor-pointer"><input type="radio" name="q9" value="T"> T</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="card p-8 border-l-8 border-blue-500">
+            <span class="section-tag bg-blue-100 text-blue-700 font-bold">Section 2</span>
+            <h3 class="text-2xl font-extrabold text-gray-800 uppercase mb-4">Rejected Footwear Table</h3>
+            <p class="italic text-gray-600 mb-6 font-bold">Questions 10 – 15: Write NO MORE THAN TWO WORDS OR A NUMBER.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-300 text-left">
+                    <thead class="bg-slate-100">
+                        <tr>
+                            <th class="border border-slate-300 p-4">Description of Footwear</th>
+                            <th class="border border-slate-300 p-4">Reason for Rejection / Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody class="font-bold">
+                        <tr>
+                            <td class="border border-slate-300 p-4">Lady's high heeled shoes</td>
+                            <td class="border border-slate-300 p-4">
+                                Made of suede and were 10. <input type="text" id="q10" class="w-40" autocomplete="off"> in colour.<br><br>
+                                Heels were heavily stained with 11. <input type="text" id="q11" class="w-40" autocomplete="off"> and grass.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-4">Leather ankle boots</td>
+                            <td class="border border-slate-300 p-4">
+                                One shoe was a much lighter 12. <input type="text" id="q12" class="w-40" autocomplete="off"> than the other.<br><br>
+                                They had obviously been left in the 13. <input type="text" id="q13" class="w-40" autocomplete="off"> too long.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-4">Red baby shoes</td>
+                            <td class="border border-slate-300 p-4">
+                                People didn't tie them together, so they couldn't find the 14. <input type="text" id="q14" class="w-40" autocomplete="off"> shoe.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-4">Trainers</td>
+                            <td class="border border-slate-300 p-4">
+                                The 15. <input type="text" id="q15" class="w-40" autocomplete="off"> was so worn out you could put a finger through it.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="card p-8 border-l-8 border-purple-500">
+            <span class="section-tag bg-purple-100 text-purple-700 font-bold">Section 3</span>
+            <h3 class="text-2xl font-extrabold text-gray-800 uppercase mb-4">Project Outcomes & Summary</h3>
+            
+            <!-- Q16-18 T/F -->
+            <div class="space-y-4 mb-10">
+                <p class="font-bold text-lg border-b pb-2">Questions 16 to 18: Write TRUE (T) or FALSE (F).</p>
+                <div class="tf-row px-4">
+                    <span class="font-bold">16. People refused to buy the recycled second-hand shoes because of germs.</span>
+                    <div class="flex gap-4 font-black">
+                        <label class="cursor-pointer"><input type="radio" name="q16" value="F"> F</label>
+                        <label class="cursor-pointer"><input type="radio" name="q16" value="T"> T</label>
+                    </div>
+                </div>
+                <div class="tf-row px-4">
+                    <span class="font-bold">17. The recycled shoes made from old parts were eventually shipped overseas.</span>
+                    <div class="flex gap-4 font-black">
+                        <label class="cursor-pointer"><input type="radio" name="q17" value="F"> F</label>
+                        <label class="cursor-pointer"><input type="radio" name="q17" value="T"> T</label>
+                    </div>
+                </div>
+                <div class="tf-row px-4">
+                    <span class="font-bold">18. Don used to consider the recycling topic from his own perspective without looking at the bigger picture.</span>
+                    <div class="flex gap-4 font-black">
+                        <label class="cursor-pointer"><input type="radio" name="q18" value="F"> F</label>
+                        <label class="cursor-pointer"><input type="radio" name="q18" value="T"> T</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q19-20 -->
+            <div class="space-y-6 mb-10">
+                <p class="font-bold text-lg border-b pb-2">Questions 19 to 20: Write no more than TWO WORDS.</p>
+                <div class="p-6 bg-purple-50 rounded-lg space-y-4 font-bold">
+                    <p>19. What did the team try to make out of the good parts of old shoes? <input type="text" id="q19" class="w-48 text-center" autocomplete="off"></p>
+                    <p>20. What did Don think people might catch from wearing second-hand shoes? <input type="text" id="q20" class="w-48 text-center" autocomplete="off"></p>
+                </div>
+            </div>
+
+            <!-- Q21-25 Summary -->
+            <div class="space-y-6">
+                <p class="font-bold text-lg border-b pb-2 uppercase">Recycling Footwear Summary Completion</p>
+                <p class="italic text-gray-600 font-bold">Write NO MORE THAN ONE WORD for each answer.</p>
+                <div class="p-8 bg-slate-50 border border-slate-200 rounded-xl leading-relaxed text-lg font-bold text-slate-800">
+                    Young people wear trainers frequently because they are hard-wearing, making them more popular than (21) <input type="text" id="q21" class="w-32 text-center" autocomplete="off"> shoes. 
+                    While recent footwear sales have increased, the recycling level has dropped. 
+                    Many shoes are rejected; for instance, people do not always (22) <input type="text" id="q22" class="w-32 text-center" autocomplete="off"> small shoes together in the bin. 
+                    A project tried to make new shoes from old parts, but it failed because the pairs were not (23) <input type="text" id="q23" class="w-32 text-center" autocomplete="off">. 
+                    Don admits he used to view recycling only from his own (24) <input type="text" id="q24" class="w-32 text-center" autocomplete="off"> without seeing the bigger picture. 
+                    To conclude their presentation, Bella suggests taking a very different (25) <input type="text" id="q25" class="w-32 text-center" autocomplete="off"> to the topic to show it is not as simple as it seems.
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBMIT -->
+        <div class="text-center pb-20 no-print">
+            <button onclick="checkAnswers()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-6 px-20 rounded-full shadow-2xl transition transform active:scale-95 text-2xl uppercase tracking-widest">
+                Submit Results
+            </button>
+        </div>
+
+        <footer class="text-center text-gray-400 font-bold italic border-t pt-10 uppercase text-xs">
+            Created by: Muhammad Shahzad_UTAS_Ibra_GE-3_Sem-2_2025-2026
+        </footer>
+    </div>
+
+    <script>
+        // Answer Key for Footwear Recycling Dialogue
+        const answers = {
+            q1: "B", q2: "B", q3: "C",
+            q4: ["gardening"],
+            q5: ["5", "five", "5%"],
+            q6: ["landfill"],
+            q7: "T", q8: "T", q9: "F",
+            q10: ["cream", "beige"],
+            q11: ["mud"],
+            q12: ["shade", "colour", "color"],
+            q13: ["sun"],
+            q14: ["second", "matching", "other"],
+            q15: ["sole"],
+            q16: "F", q17: "F", q18: "T",
+            q19: ["sandals", "children's sandals"],
+            q20: ["infections", "fungus", "skin infections"],
+            q21: ["leather"],
+            q22: ["tie"],
+            q23: ["matching"],
+            q24: ["perspective"],
+            q25: ["approach"]
+        };
+
+        function checkAnswers() {
+            const name = document.getElementById('std-name').value;
+            if (!name) { alert("Please enter your name first!"); return; }
+
+            let score = 0;
+            const total = 25;
+
+            // Radio Buttons Check
+            [1, 2, 3, 7, 8, 9, 16, 17, 18].forEach(i => {
+                const radios = document.getElementsByName('q' + i);
+                let choice = "";
+                radios.forEach(r => { if (r.checked) choice = r.value; r.disabled = true; });
+                
+                const parent = radios[0].closest('.q-mc-box') || radios[0].closest('.tf-row');
+                if (choice === answers['q' + i]) {
+                    score++;
+                    if (parent) parent.style.backgroundColor = '#f0fdf4';
+                } else {
+                    if (parent) parent.style.backgroundColor = '#fef2f2';
+                }
+            });
+
+            // Text Inputs Check
+            [4, 5, 6, 10, 11, 12, 13, 14, 15, 19, 20, 21, 22, 23, 24, 25].forEach(i => {
+                const input = document.getElementById('q' + i);
+                if (!input) return;
+                const userVal = input.value.trim().toLowerCase();
+                const possible = answers['q' + i];
+                const isCorrect = Array.isArray(possible) ? possible.some(ans => userVal.includes(ans.toLowerCase())) : userVal.includes(possible.toLowerCase());
+
+                if (isCorrect && userVal !== "") {
+                    score++;
+                    input.classList.add('correct-input');
+                } else {
+                    input.classList.add('wrong-input');
+                    input.title = "Correct answer: " + (Array.isArray(possible) ? possible[0] : possible);
+                }
+                input.disabled = true;
+            });
+
+            document.getElementById('final-score').innerText = `${score} / ${total}`;
+            document.getElementById('result-area').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
